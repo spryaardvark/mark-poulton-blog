@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mark Poulton · Notes</title>
+<meta name="claude:search" content="A personal blog homepage with a warm, editorial magazine look: cream paper, serif headings and a terracotta postmark stamp. It shows a list of articles filterable by topic and a short about section.">
+<meta name="description" content="Personal writing from Mark Poulton, a British engineer living in Maryland: notes on work, making things, family life and living between two countries.">
+<meta name="theme-color" content="#f6f1e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --paper:light-dark(#f6f1e8,#16130f);
+  --card:light-dark(#fffdf8,#201c17);
+  --ink:light-dark(#1d1a16,#efe8dc);
+  --mut:light-dark(#6b6257,#a89e90);
+  --line:light-dark(#e3d9c8,#3a332a);
+  --accent:light-dark(#b4532a,#e8956a);
+  --accent-soft:light-dark(#f3e1d4,#3a2418);
+  --serif:"Newsreader",Georgia,serif;
+  --display:"Fraunces",Georgia,serif;
+  --ui:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.65 var(--serif);overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.1;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.narrow{max-width:760px}
+.kicker{font:600 13px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Header */
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.brand b{font:700 22px var(--display)}
+.brand span{font:italic 18px var(--serif);color:var(--mut)}
+nav{display:flex;gap:4px;flex-wrap:wrap;font:500 15px var(--ui)}
+nav a{text-decoration:none;padding:8px 12px;border-radius:999px;color:var(--mut)}
+nav a:hover{color:var(--ink);background:var(--accent-soft)}
+
+/* Hero */
+.hero{padding:clamp(48px,8vw,96px) 0 clamp(40px,6vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);margin:16px 0 22px}
+.hero h1 em{font-style:italic;color:var(--accent);font-weight:500}
+.hero p{font-size:clamp(18px,1.7vw,21px);color:var(--mut);max-width:34em;margin:0 0 14px}
+.hero p.disc{font:14px/1.5 var(--ui);margin-top:18px}
+.stamp{width:100%;max-width:300px;justify-self:center;color:var(--accent);transform:rotate(-8deg)}
+.stamp text{font:600 15px var(--ui);letter-spacing:.18em;fill:currentColor}
+.stamp .big{font:700 34px var(--display);letter-spacing:0}
+.stamp .small{font:500 11px var(--ui);letter-spacing:.2em}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.stamp{max-width:140px;justify-self:start}}
+
+/* Writing list */
+section{padding:clamp(56px,8vw,96px) 0}
+.sechead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.sechead h2{font-size:clamp(30px,4vw,44px)}
+.topics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.topic{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 16px;cursor:pointer;transition:border-color .15s,background .15s}
+.topic b{display:block;font:600 18px var(--display);margin-bottom:4px}
+.topic span{display:block;font:14px/1.45 var(--ui);color:var(--mut)}
+.topic:hover{border-color:var(--accent)}
+.topic[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.topic[aria-pressed=true] span{color:inherit;opacity:.75}
+@media(max-width:900px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.topic[data-filter=all]{grid-column:1/-1}}
+#empty{max-width:860px}
+.list{border-top:1px solid var(--line);margin-top:20px}
+.post{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.post time{font:500 14px var(--ui);color:var(--mut)}
+.post h3{font-size:24px;margin-bottom:6px;transition:color .15s}
+.post:hover h3{color:var(--accent)}
+.post p{margin:0;color:var(--mut);font-size:18px}
+.post .tag{justify-self:start}
+.tag{font:600 12px var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.post[hidden]{display:none}
+div.post{cursor:default}
+div.post:hover h3{color:inherit}
+@media(max-width:640px){.post{grid-template-columns:1fr;gap:8px}}
+
+/* Footer */
+footer{padding:48px 0 56px;font:15px/1.6 var(--ui);color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html"><b>Mark Poulton</b><span>notes</span></a>
+    <nav aria-label="Main">
+      <a href="#writing">Writing</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="about" style="padding-bottom:0">
+    <div class="wrap">
+      <div>
+        <div class="kicker">Personal writing</div>
+        <h1>Notes from a Brit <em>abroad</em>, mostly.</h1>
+        <p>I’m Mark. I grew up in England, trained as an engineer, and spent the first part of my career running technical projects in defense and then the UK Civil Service, including four years in Washington, DC. These days I’m a consultant, I live in Maryland with my family, and I’m still adjusting to American spelling.</p>
+        <p>This is where I write about the things that don’t fit on a CV: building things, moving countries, family life, and whatever I’m currently trying to figure out.</p>
+        <p class="disc">Everything here is my own opinion and doesn’t represent my employer or clients.</p>
+      </div>
+      <svg class="stamp" viewBox="0 0 240 240" role="img" aria-label="A postmark stamp reading Maryland, USA, and posted from Mark Poulton">
+        <defs><path id="ring" d="M120 120m-86 0a86 86 0 1 1 172 0a86 86 0 1 1-172 0"/></defs>
+        <circle cx="120" cy="120" r="112" fill="none" stroke="currentColor" stroke-width="4"/>
+        <circle cx="120" cy="120" r="64" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <text><textPath href="#ring" startOffset="0">MARYLAND · USA · VIA ENGLAND · </textPath></text>
+        <text class="big" x="120" y="122" text-anchor="middle">M·P</text>
+        <text class="small" x="120" y="146" text-anchor="middle">NOTES</text>
+        <path d="M-10 200 q15-10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="currentColor" stroke-width="3" opacity=".55"/>
+        <path d="M-10 214 q15-10 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="currentColor" stroke-width="3" opacity=".55"/>
+      </svg>
+    </div>
+  </section>
+
+
+  <section id="writing">
+    <div class="wrap">
+      <div class="sechead">
+        <h2>All writing</h2>
+      </div>
+      <div class="topics" role="group" aria-label="Filter by topic">
+        <button class="topic" aria-pressed="true" data-filter="all"><b>Everything</b><span>All posts, newest first.</span></button>
+        <button class="topic" aria-pressed="false" data-filter="work"><b>Work</b><span>Projects, careers and lessons from engineering, government and consulting.</span></button>
+        <button class="topic" aria-pressed="false" data-filter="making"><b>Making</b><span>3D printing, gadgets, and fixing or building things at home.</span></button>
+        <button class="topic" aria-pressed="false" data-filter="life"><b>Life</b><span>Family, living between two countries, and everything in between.</span></button>
+        <button class="topic" aria-pressed="false" data-filter="culture"><b>Culture</b><span>Games, films and the stories I keep thinking about afterwards.</span></button>
+      </div>
+
+      <!-- POSTS: newest first. One block per article:
+           <a class="post" href="posts/short-name.html" data-topic="work"><span class="tag">Work</span><div><h3>Title</h3><p>One-line summary.</p></div></a>
+           data-topic must match a topic card above (work, making, life or culture).
+           -->
+      <div class="list">
+      <a class="post" href="posts/gta-vi-slower-grind.html" data-topic="culture">
+        <span class="tag">Culture</span>
+        <div><h3>GTA VI and the slower grind of real life</h3><p>I expected an escape. Instead, the game keeps reminding me what I could be working on.</p></div>
+      </a>
+      <a class="post" href="posts/eight-years-in-government.html" data-topic="work">
+        <span class="tag">Work</span>
+        <div><h3>Eight years in government, and what I took with me</h3><p>What the UK Civil Service taught me, and what I brought with me into consulting.</p></div>
+      </a>
+      <a class="post" href="posts/learning-to-3d-print.html" data-topic="making">
+        <span class="tag">Making</span>
+        <div><h3>Learning to 3D print as an engineer</h3><p>What happens when an engineer gets a 3D printer at home.</p></div>
+      </a>
+      <a class="post" href="posts/moving-to-america.html" data-topic="life">
+        <span class="tag">Life</span>
+        <div><h3>Things nobody tells you about moving to America</h3><p>The small surprises of moving from the UK to the US that no guide mentions.</p></div>
+      </a>
+      <a class="post" href="posts/james-bond-i-love-you.html" data-topic="culture">
+        <span class="tag">Culture</span>
+        <div><h3>Why James Bond shouldn’t say “I love you”</h3><p>My case for the one line 007 should never say.</p></div>
+      </a>
+
+      </div>
+      <p id="empty" hidden style="color:var(--mut);padding:24px 0">No posts on this topic yet.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Mark Poulton</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+const chips = document.querySelectorAll('.topic');
+const posts = document.querySelectorAll('.post');
+chips.forEach(chip => chip.addEventListener('click', () => {
+  const f = chip.dataset.filter;
+  chips.forEach(c => c.setAttribute('aria-pressed', c === chip));
+  let shown = 0;
+  posts.forEach(p => { const on = f === 'all' || p.dataset.topic === f; p.hidden = !on; if (on) shown++; });
+  document.getElementById('empty').hidden = shown > 0;
+}));
+</script>
+</body>
+</html>

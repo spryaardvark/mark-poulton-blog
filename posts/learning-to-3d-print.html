@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning to 3D print as an engineer · Mark Poulton</title>
+<meta name="claude:search" content="A blog article page about getting into 3D printing at home, in a warm editorial style with a drop cap, section headings and a single reading column.">
+<meta name="description" content="I expected being an engineer to give me a head start with a 3D printer. It didn't matter at all, and that's the good news.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Learning to 3D print as an engineer">
+<meta property="og:description" content="I expected being an engineer to give me a head start with a 3D printer. It didn't matter at all, and that's the good news.">
+<meta name="theme-color" content="#f6f1e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16130f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --paper:light-dark(#f6f1e8,#16130f);
+  --card:light-dark(#fffdf8,#201c17);
+  --ink:light-dark(#1d1a16,#efe8dc);
+  --mut:light-dark(#6b6257,#a89e90);
+  --line:light-dark(#e3d9c8,#3a332a);
+  --accent:light-dark(#b4532a,#e8956a);
+  --accent-soft:light-dark(#f3e1d4,#3a2418);
+  --serif:"Newsreader",Georgia,serif;
+  --display:"Fraunces",Georgia,serif;
+  --ui:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:20px/1.7 var(--serif);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.col{max-width:680px;margin:0 auto}
+
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.brand b{font:700 22px var(--display)}
+.brand span{font:italic 18px var(--serif);color:var(--mut)}
+nav{display:flex;gap:4px;flex-wrap:wrap;font:500 15px var(--ui)}
+nav a{text-decoration:none;padding:8px 12px;border-radius:999px;color:var(--mut)}
+nav a:hover{color:var(--ink);background:var(--accent-soft)}
+
+article{padding:clamp(40px,7vw,80px) 0 clamp(48px,7vw,80px)}
+.back{font:500 15px var(--ui);color:var(--mut);text-decoration:none}
+.back:hover{color:var(--accent)}
+.kicker{display:inline-block;margin-top:36px;font:600 12px var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:5px 10px;border-radius:999px}
+h1{font:600 clamp(36px,5.6vw,58px)/1.08 var(--display);letter-spacing:-.015em;margin:18px 0 18px}
+.meta{font:500 15px var(--ui);color:var(--mut);display:flex;gap:8px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:36px}
+.note{font-style:italic;color:var(--mut);font-size:18px}
+article p{margin:0 0 1.15em}
+.body > p:first-of-type::first-letter{float:left;font:700 4.1em/.82 var(--display);color:var(--accent);padding:.08em .1em 0 0}
+.body em{font-style:italic}
+.body h2{font:600 clamp(24px,2.8vw,30px)/1.2 var(--display);margin:1.8em 0 .6em}
+.closer{font:500 italic clamp(22px,2.6vw,26px)/1.45 var(--serif);margin-top:1.6em;padding-top:1.2em;border-top:1px solid var(--line)}
+.end{margin-top:48px;padding-top:28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:500 15px var(--ui)}
+.end a{color:var(--accent);text-decoration:none}
+
+footer{border-top:1px solid var(--line);padding:40px 0 48px;font:15px/1.6 var(--ui);color:var(--mut)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="../index.html"><b>Mark Poulton</b><span>notes</span></a>
+    <nav aria-label="Main">
+      <a href="../index.html#writing">Writing</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="wrap">
+    <div class="col">
+      <a class="back" href="../index.html#writing">← All writing</a><br>
+      <span class="kicker">Making</span>
+      <h1>Learning to 3D print as an engineer</h1>
+      <div class="meta"><time datetime="2026-11-12">November 12, 2026</time><span>·</span><span>3 min read</span></div>
+
+      <div class="body">
+        <p>I’m a chartered engineer. When I bought a 3D printer, I assumed that would give me a head start. It turns out it didn’t matter at all, and that’s the best thing about 3D printing right now.</p>
+        <h2>Why I bought one</h2>
+        <p>Like a lot of people, I was talked into it by YouTube. I watched video after video of people making things, and eventually I wanted in. What finally convinced me was realizing that 3D printing today isn’t really about designing. It’s about browsing. Sites like MakerWorld have an enormous library of models that other people have made, ready to download and print.</p>
+        <p>I went with Bambu Lab, because it was the brand I’d heard of and the one everyone seemed to rate. I chose the X2D, which has two nozzles, so it can print with two materials or colors in one go. I was trying to future-proof myself. Within six months of buying it, Bambu released a seven-nozzle version. If I were buying today, that’s the one I’d get. So much for future-proofing.</p>
+        <h2>First print, best print</h2>
+        <p>My first print was a Benchy, the little tugboat that everyone prints to test a new machine. It’s a rite of passage, and I wasn’t going to skip it.</p>
+        <p>The thing I’m proudest of is a lightsaber I designed myself. I wanted a modular, all-in-one version of Cal Kestis’s lightsaber from <em>Star Wars Jedi: Survivor</em>, and I used Claude, an AI assistant, to help turn the ideas in my head into something I could actually print.</p>
+        <h2>The failures</h2>
+        <p>Not everything has gone to plan. I once tried to print the Atreides signet ring from <em>Dune</em>. The original model was too small for my finger, so I scaled it up, but I didn’t change the print settings to slow it down. It was a disaster.</p>
+        <p>I’ve also printed something without supports, the temporary scaffolding that holds up the parts of a model that overhang, and realized very quickly that this had been a mistake. Everyone does it once.</p>
+        <h2>How I actually use it</h2>
+        <p>Most of what I print is other people’s work from MakerWorld. But the part that still amazes me is what happens when I want something slightly different. I download a model I like, give it to Claude, describe the changes I want, and print the result. Sometimes it takes a round or two of refinement, but it’s surprisingly simple, and it works.</p>
+        <p>To prepare models for printing I use Bambu Studio, the software that comes with the printer. It does everything I need for now.</p>
+        <p>As for what I print, honestly, it’s mostly toys and fun things. But I’ve also printed parts to fix things around the house, which has kept my wife happy on more than one occasion.</p>
+        <h2>So did being an engineer help?</h2>
+        <p>No, not really. I expected my training to matter, and it never came up. The printer, the software and the model libraries do the hard work, and AI fills in the rest. That isn’t a complaint. It means the barrier to entry has never been lower.</p>
+        <h2>Should you get one?</h2>
+        <p class="closer">If you can afford one, have the space, and can give it good ventilation, I think there has never been a better time to buy a 3D printer. You don’t need to be an engineer. You just need an idea, or someone else’s idea and a few changes of your own.</p>
+      </div>
+
+      <div class="end">
+        <a href="../index.html#writing">← All writing</a>
+        <span>Thanks for reading.</span>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr">2026</span> Mark Poulton</div>
+</footer>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
